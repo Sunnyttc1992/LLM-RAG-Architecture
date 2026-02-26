@@ -1,0 +1,27 @@
+# we need a centerlized configuration tomanage our ingestion parameters,Hardcoding value like chunks sizes or database collection is a recipe for disaster for production environments.
+chunk_size:
+  chunk_size: 512
+
+# overlap means how much the chunks will overlap with each other, this is important to maintain context when we split the documents into smaller pieces.
+  chunk_overlap: 50
+
+# Separators for recursive splitting ( Paragraph -> Sentence -> word)
+  separators: ["\n\n", "\n", " ", ""]
+
+embedding:
+# Thhe ray Serve endpoint to use
+  endpoint: "http://localhost:8000/embedding"
+  batch_size: 100
+
+graph:
+# Control the LLM extrraction speed vs cost
+  concurrency: 10
+  # If true, strictly adheres to the schema.py ontology
+  enforce_schema: true
+
+vector_db:
+# The name of the collection in the vector database where the chunks will be stored.
+  collection_name: "RAG_Collection"
+  distance_metric: "Cosine"
+
+

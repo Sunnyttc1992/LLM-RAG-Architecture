@@ -1,0 +1,6 @@
+{
+  "audioCues.enabled": false,
+  "audioCues.volume": 0,
+  "accessibility.signals.enabled": false,
+  "terminal.integrated.enableBell": false
+}
